@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FZK XITER - GERADOR DE KEY</title>
+<title>FZK XITER 1K - GERADOR DE KEY</title>
 
 <style>
 * {
@@ -21,16 +21,19 @@ html, body {
 body {
     min-height: 100vh;
     background:
-        radial-gradient(circle at 50% 0%, #600000 0%, #260000 30%, #090000 65%, #000000 100%);
+        radial-gradient(circle at 50% 0%, #700000 0%, #280000 30%, #090000 65%, #000000 100%);
     color: #fff;
     overflow-x: hidden;
 }
+
+/* FUNDO */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
+
     background:
         linear-gradient(
             115deg,
@@ -38,6 +41,7 @@ body::before {
             rgba(255, 0, 0, .14) 50%,
             transparent 65%
         );
+
     animation: brilhoFundo 6s linear infinite;
     z-index: 0;
 }
@@ -47,9 +51,19 @@ body::after {
     position: fixed;
     inset: 0;
     pointer-events: none;
+
     background:
-        radial-gradient(circle at 20% 30%, rgba(255, 0, 0, .10), transparent 25%),
-        radial-gradient(circle at 80% 70%, rgba(255, 0, 0, .08), transparent 25%);
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 0, 0, .10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 0, 0, .08),
+            transparent 25%
+        );
+
     animation: pulsarFundo 5s ease-in-out infinite alternate;
     z-index: 0;
 }
@@ -81,15 +95,21 @@ body::after {
 .particle {
     position: fixed;
     bottom: -20px;
+
     width: 3px;
     height: 3px;
+
     border-radius: 50%;
+
     background: #ff0000;
+
     box-shadow:
         0 0 8px #ff0000,
         0 0 18px #ff0000,
         0 0 30px rgba(255, 0, 0, .7);
+
     animation: subir linear infinite;
+
     pointer-events: none;
     z-index: 1;
 }
@@ -103,6 +123,7 @@ body::after {
 .particle:nth-child(4n) {
     width: 4px;
     height: 4px;
+
     box-shadow:
         0 0 10px #ff0000,
         0 0 25px #ff0000;
@@ -110,7 +131,11 @@ body::after {
 
 @keyframes subir {
     0% {
-        transform: translateY(110vh) translateX(0) scale(.4);
+        transform:
+            translateY(110vh)
+            translateX(0)
+            scale(.4);
+
         opacity: 0;
     }
 
@@ -119,7 +144,10 @@ body::after {
     }
 
     50% {
-        transform: translateY(50vh) translateX(25px) scale(1);
+        transform:
+            translateY(50vh)
+            translateX(25px)
+            scale(1);
     }
 
     85% {
@@ -127,7 +155,11 @@ body::after {
     }
 
     100% {
-        transform: translateY(-15vh) translateX(-25px) scale(.3);
+        transform:
+            translateY(-15vh)
+            translateX(-25px)
+            scale(.3);
+
         opacity: 0;
     }
 }
@@ -137,10 +169,14 @@ body::after {
 .container {
     position: relative;
     z-index: 2;
+
     width: 100%;
     max-width: 520px;
+
     min-height: 100vh;
+
     margin: 0 auto;
+
     padding: 35px 18px 30px;
 
     display: flex;
@@ -152,13 +188,17 @@ body::after {
 
 .logo {
     width: 100%;
+
     text-align: center;
+
     margin-bottom: 8px;
 }
 
 .logo h1 {
     font-size: 42px;
+
     font-weight: 900;
+
     letter-spacing: -2px;
 
     text-shadow:
@@ -172,8 +212,11 @@ body::after {
 
 .logo p {
     margin-top: 6px;
+
     color: #ffffff;
+
     font-size: 13px;
+
     letter-spacing: 5px;
 }
 
@@ -181,15 +224,19 @@ body::after {
 
 .online {
     display: flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 9px;
+
     margin: 22px 0;
 }
 
 .online-dot {
     width: 12px;
     height: 12px;
+
     border-radius: 50%;
 
     background: #00ff66;
@@ -210,7 +257,9 @@ body::after {
 
 .online span {
     color: #00ff66;
+
     font-size: 14px;
+
     font-weight: 800;
 }
 
@@ -218,6 +267,7 @@ body::after {
 
 .card {
     width: 100%;
+
     position: relative;
 
     padding: 40px 25px 32px;
@@ -239,15 +289,19 @@ body::after {
         inset 0 0 35px rgba(255, 0, 0, .08);
 
     backdrop-filter: blur(8px);
+
+    transform: translateZ(0);
 }
 
 /* TÍTULO */
 
 .title {
     width: 100%;
+
     text-align: center;
 
     font-size: 34px;
+
     font-weight: 900;
 
     margin-bottom: 25px;
@@ -265,6 +319,7 @@ body::after {
     height: 65px;
 
     border: 2px solid #ff3333;
+
     border-radius: 17px;
 
     background:
@@ -280,6 +335,7 @@ body::after {
     color: #ffffff;
 
     font-size: 17px;
+
     font-weight: 900;
 
     cursor: pointer;
@@ -315,13 +371,15 @@ body::after {
     transform: scale(.97);
 }
 
-/* REDES */
+/* GRUPO WHATSAPP */
 
 #socials {
     width: 100%;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
 }
 
@@ -329,6 +387,7 @@ body::after {
     width: 100%;
 
     display: flex;
+
     align-items: center;
 
     gap: 10px;
@@ -336,6 +395,9 @@ body::after {
     color: #ffffff;
 
     font-size: 11px;
+
+    font-weight: 800;
+
     letter-spacing: 2px;
 
     margin: 28px 0 15px;
@@ -364,10 +426,12 @@ body::after {
     height: 60px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     padding: 12px 16px;
+
     margin-bottom: 13px;
 
     border-radius: 15px;
@@ -376,15 +440,18 @@ body::after {
 
     color: #ffffff;
 
-    font-size: 13px;
+    font-size: 14px;
+
     font-weight: 900;
 
     text-align: center;
+
     line-height: 1.2;
 
     transition: .2s;
 
     opacity: 1;
+
     visibility: visible;
 }
 
@@ -403,13 +470,15 @@ body::after {
 
 .social:hover {
     transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 0, .75),
+        inset 0 0 18px rgba(255, 255, 255, .08);
 }
 
 .social:active {
     transform: scale(.97);
 }
-
-/* WHATSAPP VERMELHO */
 
 .whatsapp {
     display: flex !important;
@@ -445,12 +514,16 @@ body::after {
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(15px);
+
+        transform:
+            translateY(15px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+
+        transform:
+            translateY(0);
     }
 }
 
@@ -461,6 +534,7 @@ body::after {
     margin: 0 auto 15px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -471,6 +545,7 @@ body::after {
     color: #00ff66;
 
     font-size: 32px;
+
     font-weight: bold;
 
     box-shadow:
@@ -502,7 +577,8 @@ body::after {
 
     border-radius: 18px;
 
-    background: rgba(15, 0, 0, .90);
+    background:
+        rgba(15, 0, 0, .90);
 
     border: 2px solid #cc0000;
 
@@ -529,6 +605,7 @@ body::after {
     color: #ffffff;
 
     font-size: 17px;
+
     font-weight: 900;
 
     word-break: break-word;
@@ -557,6 +634,7 @@ body::after {
     color: #ffffff;
 
     font-size: 15px;
+
     font-weight: 900;
 
     cursor: pointer;
@@ -605,9 +683,11 @@ footer strong {
     position: fixed;
 
     left: 50%;
+
     bottom: 25px;
 
-    transform: translate(-50%, 100px);
+    transform:
+        translate(-50%, 100px);
 
     padding: 13px 20px;
 
@@ -620,6 +700,7 @@ footer strong {
     color: #ffffff;
 
     font-size: 12px;
+
     font-weight: bold;
 
     opacity: 0;
@@ -635,9 +716,46 @@ footer strong {
 }
 
 .toast.show {
-    transform: translate(-50%, 0);
+    transform:
+        translate(-50%, 0);
 
     opacity: 1;
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 28px 14px 25px;
+    }
+
+    .logo h1 {
+        font-size: 36px;
+    }
+
+    .logo p {
+        font-size: 11px;
+        letter-spacing: 4px;
+    }
+
+    .card {
+        padding: 32px 18px 26px;
+        border-radius: 24px;
+    }
+
+    .title {
+        font-size: 29px;
+    }
+
+    .generate {
+        height: 61px;
+        font-size: 15px;
+    }
+
+    .social {
+        height: 58px;
+    }
 }
 </style>
 </head>
@@ -656,25 +774,49 @@ footer strong {
 <div class="particle" style="left:87%;animation-duration:14s;animation-delay:3s;"></div>
 <div class="particle" style="left:96%;animation-duration:10s;"></div>
 
+
 <div class="container">
 
+    <!-- LOGO -->
+
     <div class="logo">
-        <h1>FZK <span>XITER</span></h1>
-        <p>GERADOR DE KEY</p>
+
+        <h1>
+            FZK <span>XITER 1K</span>
+        </h1>
+
+        <p>
+            GERADOR DE KEY
+        </p>
+
     </div>
+
+
+    <!-- ONLINE -->
 
     <div class="online">
+
         <div class="online-dot"></div>
-        <span>ONLINE</span>
+
+        <span>
+            ONLINE
+        </span>
+
     </div>
 
+
+    <!-- CARD -->
+
     <div class="card">
+
+        <!-- GERADOR -->
 
         <div id="generator">
 
             <div class="title">
                 GERE SUA KEY
             </div>
+
 
             <button
                 type="button"
@@ -684,35 +826,46 @@ footer strong {
                 🔑 GERAR UMA KEY
             </button>
 
+
+            <!-- GRUPO DO WHATSAPP -->
+
             <div id="socials">
 
                 <div class="social-title">
-                    ENTRE NAS NOSSAS REDES
+                    GRUPO DO WHATSAPP
                 </div>
+
 
                 <a
                     id="whatsappButton"
                     class="social whatsapp"
-                    href="https://chat.whatsapp.com/BnCzPWdluMBIyNHR4cXW8w"
+                    href="https://chat.whatsapp.com/JatBRSbsfjy82kF8MgS3Jl?s=cl&p=a&mlu=4&ilr=4"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
+
+                    <!-- ÍCONE WHATSAPP -->
 
                     <svg
                         viewBox="0 0 24 24"
                         xmlns="http://www.w3.org/2000/svg"
                         aria-hidden="true"
                     >
+
                         <path d="M12 2C6.49 2 2 6.49 2 12c0 1.77.46 3.44 1.34 4.94L2 22l5.22-1.32A9.94 9.94 0 0 0 12 22c5.51 0 10-4.49 10-10S17.51 2 12 2Zm0 18.2c-1.55 0-3.07-.42-4.4-1.22l-.31-.18-3.1.79.8-3.02-.2-.32A8.18 8.18 0 1 1 12 20.2Zm4.48-6.13c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.62-1.17-1.4-1.31-1.64-.14-.24-.01-.37.1-.48.1-.1.24-.27.36-.41.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+
                     </svg>
 
-                    GRUPO DO WHATSAPP
+                    ENTRAR
 
                 </a>
 
             </div>
 
         </div>
+
+
+        <!-- RESULTADO -->
 
         <div id="result">
 
@@ -732,6 +885,7 @@ footer strong {
 
             </div>
 
+
             <div class="key-area">
 
                 <span class="key-label">
@@ -739,10 +893,11 @@ footer strong {
                 </span>
 
                 <div id="generatedKey">
-                    FZK7-XTR
+                    FZK-XITER-1K
                 </div>
 
             </div>
+
 
             <button
                 type="button"
@@ -756,6 +911,9 @@ footer strong {
 
     </div>
 
+
+    <!-- FOOTER -->
+
     <footer>
 
         <p>
@@ -767,9 +925,13 @@ footer strong {
 
 </div>
 
+
+<!-- TOAST -->
+
 <div id="toast" class="toast">
     KEY COPIADA COM SUCESSO!
 </div>
+
 
 <script>
 
@@ -777,7 +939,7 @@ footer strong {
    KEY
 ========================= */
 
-const KEY = "FZK7-XTR";
+const KEY = "FZK-XITER-1K";
 
 
 /* =========================
@@ -807,55 +969,64 @@ const toast =
    GERAR KEY
 ========================= */
 
-generateButton.addEventListener("click", function () {
+generateButton.addEventListener(
+    "click",
+    function () {
 
-    generatedKey.textContent = KEY;
+        generatedKey.textContent = KEY;
 
-    generator.style.display = "none";
+        generator.style.display = "none";
 
-    result.style.display = "block";
+        result.style.display = "block";
 
-    showToast("KEY GERADA COM SUCESSO!");
+        showToast(
+            "KEY GERADA COM SUCESSO!"
+        );
 
-});
+    }
+);
 
 
 /* =========================
    COPIAR KEY
 ========================= */
 
-copyButton.addEventListener("click", function () {
+copyButton.addEventListener(
+    "click",
+    function () {
 
-    const key = generatedKey.textContent;
+        const key =
+            generatedKey.textContent;
 
-    if (
-        navigator.clipboard &&
-        window.isSecureContext
-    ) {
+        if (
+            navigator.clipboard &&
+            window.isSecureContext
+        ) {
 
-        navigator.clipboard.writeText(key)
+            navigator.clipboard.writeText(key)
 
-            .then(function () {
+                .then(function () {
 
-                showToast(
-                    "KEY COPIADA COM SUCESSO!"
-                );
+                    showToast(
+                        "KEY COPIADA COM SUCESSO!"
+                    );
 
-            })
+                })
 
-            .catch(function () {
+                .catch(function () {
 
-                fallbackCopy(key);
+                    fallbackCopy(key);
 
-            });
+                });
 
-    } else {
+        } else {
 
-        fallbackCopy(key);
+            fallbackCopy(key);
+
+        }
 
     }
-
-});
+);
 
 
 /* =========================
@@ -908,11 +1079,14 @@ function showToast(message) {
 
     toast.classList.add("show");
 
-    setTimeout(function () {
+    setTimeout(
+        function () {
 
-        toast.classList.remove("show");
+            toast.classList.remove("show");
 
-    }, 2200);
+        },
+        2200
+    );
 
 }
 
