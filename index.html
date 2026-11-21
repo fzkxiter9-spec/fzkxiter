@@ -1,910 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FZK XITER OFICIAL</title>
+<meta name="theme-color" content="#090909">
+<title>@FZK XITER OFICIAL</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080808;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden
 }
-
-html, body {
-    width: 100%;
-    min-height: 100%;
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(circle at 10% 20%,#65000035,transparent 35%),
+ radial-gradient(circle at 90% 80%,#a0000030,transparent 35%)
 }
-
-body {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 50% 0%, #600000 0%, #260000 30%, #090000 65%, #000000 100%);
-    color: #fff;
-    overflow-x: hidden;
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#particles span{
+ position:absolute;width:2px;height:2px;
+ background:#ff2929;box-shadow:0 0 10px red;
+ animation:float 8s linear infinite
 }
-
-/* FUNDO */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(
-            115deg,
-            transparent 35%,
-            rgba(255, 0, 0, .14) 50%,
-            transparent 65%
-        );
-    animation: brilhoFundo 6s linear infinite;
-    z-index: 0;
+@keyframes float{
+ from{transform:translateY(100vh);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(-10vh);opacity:0}
 }
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(circle at 20% 30%, rgba(255, 0, 0, .10), transparent 25%),
-        radial-gradient(circle at 80% 70%, rgba(255, 0, 0, .08), transparent 25%);
-    animation: pulsarFundo 5s ease-in-out infinite alternate;
-    z-index: 0;
+header,.container,#details,footer{position:relative;z-index:1}
+header{text-align:center;padding:38px 12px 25px}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.logo span{color:white}
+.subtitle{color:#aaa;font-size:11px;letter-spacing:5px;margin-top:10px}
+.container{max-width:950px;padding:15px;margin:auto}
+.section-title{
+ font-size:17px;margin:15px 0 18px;
+ border-left:3px solid #ff2424;padding-left:10px
 }
-
-@keyframes brilhoFundo {
-    0% {
-        transform: translateX(-45%);
-    }
-
-    100% {
-        transform: translateX(45%);
-    }
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{
+ background:#141414;border:1px solid #333;
+ border-radius:12px;overflow:hidden;transition:.3s
 }
-
-@keyframes pulsarFundo {
-    from {
-        opacity: .5;
-        transform: scale(1);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1.08);
-    }
+.card:hover{border-color:#ff2929;transform:translateY(-4px);box-shadow:0 0 18px #ff000025}
+.cover{
+ height:155px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(135deg,transparent 30%,#ff15151c 50%,transparent 70%),
+ repeating-linear-gradient(0deg,transparent 0 17px,#ff242415 18px),
+ repeating-linear-gradient(90deg,transparent 0 17px,#ff242415 18px),
+ linear-gradient(135deg,#200707,#090909 70%)
 }
-
-/* PARTÍCULAS */
-
-.particle {
-    position: fixed;
-    bottom: -20px;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #ff0000;
-    box-shadow:
-        0 0 8px #ff0000,
-        0 0 18px #ff0000,
-        0 0 30px rgba(255, 0, 0, .7);
-    animation: subir linear infinite;
-    pointer-events: none;
-    z-index: 1;
+.cover:before{
+ content:"";position:absolute;width:180%;height:2px;
+ background:linear-gradient(90deg,transparent,#ff2929,transparent);
+ box-shadow:0 0 15px red;transform:rotate(-25deg);
+ animation:energy 4s linear infinite
 }
-
-.particle:nth-child(3n) {
-    width: 2px;
-    height: 2px;
-    background: #ffffff;
+.cover:after{
+ content:"";position:absolute;inset:10px;
+ border:1px solid #ff292945;
+ clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
+ animation:borderGlow 3s ease-in-out infinite alternate
 }
-
-.particle:nth-child(4n) {
-    width: 4px;
-    height: 4px;
-    box-shadow:
-        0 0 10px #ff0000,
-        0 0 25px #ff0000;
+@keyframes energy{
+ 0%{top:-20%;left:-50%}
+ 100%{top:120%;left:50%}
 }
-
-@keyframes subir {
-    0% {
-        transform: translateY(110vh) translateX(0) scale(.4);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    50% {
-        transform: translateY(50vh) translateX(25px) scale(1);
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-15vh) translateX(-25px) scale(.3);
-        opacity: 0;
-    }
+@keyframes borderGlow{
+ from{border-color:#ff292930;box-shadow:0 0 2px #ff2929}
+ to{border-color:#ff2929;box-shadow:0 0 14px #ff292955}
 }
-
-/* CONTAINER */
-
-.container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 520px;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 35px 18px 30px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.cover-icon{z-index:1;font-size:28px;color:#ff3535;text-shadow:0 0 18px red}
+.cover h3{
+ z-index:1;font-size:15px;text-align:center;
+ margin-top:9px;padding:0 5px;letter-spacing:1px;
+ text-shadow:0 0 10px #ff2020
 }
-
-/* LOGO */
-
-.logo {
-    width: 100%;
-    text-align: center;
-    margin-bottom: 8px;
+.card-info{padding:13px}
+.card-info h3{font-size:14px;margin-bottom:7px}
+.description{color:#aaa;font-size:11px;line-height:1.6;min-height:65px}
+.price{color:#ff3939;font-size:22px;font-weight:bold;margin:12px 0}
+.buy{
+ display:block;width:100%;border:none;
+ background:linear-gradient(90deg,#a90000,#ed2424);
+ color:white;font-weight:bold;padding:12px;
+ border-radius:7px;cursor:pointer;transition:.3s
 }
-
-.logo h1 {
-    font-size: 42px;
-    font-weight: 900;
-    letter-spacing: -2px;
-
-    text-shadow:
-        0 0 10px rgba(255, 0, 0, .8),
-        0 0 25px rgba(255, 0, 0, .5);
+.buy:hover{box-shadow:0 0 15px #ff2525;transform:scale(1.02)}
+#details{display:none;max-width:600px;margin:auto;padding:18px}
+.back{
+ background:#202020;border:1px solid #444;color:white;
+ padding:10px 17px;border-radius:7px;cursor:pointer;margin-bottom:20px
 }
-
-.logo h1 span {
-    color: #ff0000;
+.detail-card{
+ background:#141414;border:1px solid #7c2222;
+ border-radius:15px;overflow:hidden;
+ box-shadow:0 0 20px #ff000018
 }
-
-.logo p {
-    margin-top: 6px;
-    color: #ffffff;
-    font-size: 13px;
-    letter-spacing: 5px;
+.detail-cover{height:210px}
+.detail-content{padding:20px}
+.detail-content h2{color:#ff3434;font-size:23px;margin-bottom:10px}
+.detail-description{color:#ccc;line-height:1.7;font-size:14px;margin-bottom:20px}
+.functions-title{color:#ff4444;font-size:13px;margin-bottom:12px}
+.features{list-style:none;margin-bottom:20px}
+.features li{
+ background:linear-gradient(110deg,#202020,#160d0d,#202020);
+ background-size:200% 100%;
+ padding:11px;margin-bottom:8px;
+ border-radius:7px;font-size:13px;
+ border-left:2px solid #ff2929;
+ animation:functionGlow 4s ease-in-out infinite;
+ box-shadow:0 0 9px #ff171710
 }
-
-/* ONLINE */
-
-.online {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    margin: 22px 0;
+@keyframes functionGlow{
+ 0%,100%{background-position:0% 50%;box-shadow:0 0 5px #ff171710}
+ 50%{background-position:100% 50%;box-shadow:0 0 13px #ff171730}
 }
-
-.online-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-
-    background: #00ff66;
-
-    box-shadow:
-        0 0 10px #00ff66,
-        0 0 22px rgba(0, 255, 100, .5);
-
-    animation: onlinePulse 1.2s infinite;
+.detail-price{color:#ff3c3c;font-size:26px;font-weight:bold;margin:15px 0}
+.access{
+ color:#48ff91;background:#102318;border:1px solid #206b3d;
+ padding:12px;border-radius:7px;text-align:center;
+ font-size:12px;margin:15px 0;font-weight:bold;
+ box-shadow:0 0 12px #20ff7020
 }
-
-@keyframes onlinePulse {
-    50% {
-        opacity: .35;
-        transform: scale(.75);
-    }
+.social-title{font-size:14px;margin:20px 0 12px}
+.social{
+ display:block;text-align:center;text-decoration:none;
+ padding:14px;border-radius:8px;margin-top:10px;
+ font-weight:bold;color:white;transition:.2s
 }
-
-.online span {
-    color: #00ff66;
-    font-size: 14px;
-    font-weight: 800;
-}
-
-/* CARD */
-
-.card {
-    width: 100%;
-    position: relative;
-
-    padding: 40px 25px 32px;
-
-    border-radius: 28px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(35, 0, 0, .98),
-            rgba(2, 2, 2, .99)
-        );
-
-    border: 2px solid #ff0000;
-
-    box-shadow:
-        0 0 15px rgba(255, 0, 0, .75),
-        0 0 45px rgba(255, 0, 0, .25),
-        inset 0 0 35px rgba(255, 0, 0, .08);
-
-    backdrop-filter: blur(8px);
-}
-
-/* TÍTULO */
-
-.title {
-    width: 100%;
-    text-align: center;
-
-    font-size: 34px;
-    font-weight: 900;
-
-    margin-bottom: 25px;
-
-    color: #ffffff;
-
-    text-shadow:
-        0 0 15px rgba(255, 0, 0, .6);
-}
-
-/* BOTÃO GERAR */
-
-.generate {
-    width: 100%;
-    height: 65px;
-
-    border: 2px solid #ff3333;
-    border-radius: 17px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #700000,
-            #ff0000,
-            #700000
-        );
-
-    background-size: 200% 100%;
-
-    color: #ffffff;
-
-    font-size: 17px;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 0 15px rgba(255, 0, 0, .8),
-        inset 0 0 20px rgba(255, 255, 255, .08);
-
-    transition: .2s;
-
-    animation: botaoBrilho 3s linear infinite;
-}
-
-@keyframes botaoBrilho {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    100% {
-        background-position: 200% 50%;
-    }
-}
-
-.generate:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 0 25px rgba(255, 0, 0, 1),
-        0 0 45px rgba(255, 0, 0, .35);
-}
-
-.generate:active {
-    transform: scale(.97);
-}
-
-/* REDES */
-
-#socials {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.social-title {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-
-    color: #ffffff;
-
-    font-size: 11px;
-    letter-spacing: 2px;
-
-    margin: 28px 0 15px;
-
-    text-align: center;
-}
-
-.social-title::before,
-.social-title::after {
-    content: "";
-
-    height: 1px;
-
-    flex: 1;
-
-    background: #ff0000;
-
-    box-shadow:
-        0 0 8px #ff0000;
-}
-
-/* SETA */
-
-.arrow-down {
-    color: #ff0000;
-    font-size: 28px;
-    font-weight: 900;
-    line-height: 1;
-    margin: -5px 0 10px;
-    text-align: center;
-    text-shadow: 0 0 10px rgba(255, 0, 0, .8);
-}
-
-/* BOTÃO WHATSAPP */
-
-.social {
-    width: 100%;
-    height: 60px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 16px;
-    margin-bottom: 13px;
-
-    border-radius: 15px;
-
-    text-decoration: none;
-
-    color: #ffffff;
-
-    font-size: 13px;
-    font-weight: 900;
-
-    text-align: center;
-    line-height: 1.2;
-
-    transition: .2s;
-
-    opacity: 1;
-    visibility: visible;
-}
-
-.social svg {
-    width: 28px;
-    height: 28px;
-
-    fill: #ffffff;
-
-    flex-shrink: 0;
-
-    margin-right: 12px;
-
-    display: block;
-}
-
-.social:hover {
-    transform: translateY(-2px);
-}
-
-.social:active {
-    transform: scale(.97);
-}
-
-/* WHATSAPP VERMELHO */
-
-.whatsapp {
-    display: flex !important;
-
-    background:
-        linear-gradient(
-            90deg,
-            #700000,
-            #ff0000
-        ) !important;
-
-    border: 2px solid #ff3333 !important;
-
-    box-shadow:
-        0 0 18px rgba(255, 0, 0, .55),
-        inset 0 0 15px rgba(255, 255, 255, .08);
-
-    color: #ffffff !important;
-}
-
-/* RESULTADO */
-
-#result {
-    width: 100%;
-
-    display: none;
-
-    text-align: center;
-
-    animation: aparecer .4s ease;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.success-icon {
-    width: 65px;
-    height: 65px;
-
-    margin: 0 auto 15px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    border: 2px solid #00ff66;
-
-    color: #00ff66;
-
-    font-size: 32px;
-    font-weight: bold;
-
-    box-shadow:
-        0 0 20px rgba(0, 255, 100, .5);
-}
-
-.success h2 {
-    color: #ffffff;
-
-    font-size: 20px;
-
-    margin-bottom: 8px;
-}
-
-.success p {
-    color: #ffffff;
-
-    font-size: 13px;
-
-    margin-bottom: 25px;
-}
-
-/* KEY */
-
-.key-area {
-    width: 100%;
-
-    padding: 23px 15px;
-
-    border-radius: 18px;
-
-    background: rgba(15, 0, 0, .90);
-
-    border: 2px solid #cc0000;
-
-    box-shadow:
-        inset 0 0 25px rgba(255, 0, 0, .08),
-        0 0 15px rgba(255, 0, 0, .2);
-
-    margin-bottom: 17px;
-}
-
-.key-label {
-    display: block;
-
-    color: #ffffff;
-
-    font-size: 12px;
-
-    letter-spacing: 1.5px;
-
-    margin-bottom: 12px;
-}
-
-#generatedKey {
-    color: #ffffff;
-
-    font-size: 17px;
-    font-weight: 900;
-
-    word-break: break-word;
-
-    text-shadow:
-        0 0 10px rgba(255, 0, 0, .7);
-}
-
-/* COPIAR */
-
-.copy {
-    width: 100%;
-    height: 58px;
-
-    border: 2px solid #ff3333;
-
-    border-radius: 15px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #700000,
-            #ff0000
-        );
-
-    color: #ffffff;
-
-    font-size: 15px;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 0 18px rgba(255, 0, 0, .5);
-
-    transition: .2s;
-}
-
-.copy:hover {
-    background: #cc0000;
-}
-
-.copy:active {
-    transform: scale(.97);
-}
-
-/* FOOTER */
-
-footer {
-    width: 100%;
-
-    text-align: center;
-
-    margin-top: 25px;
-
-    padding-bottom: 10px;
-}
-
-footer p {
-    color: #ffffff;
-
-    font-size: 11px;
-
-    letter-spacing: 2px;
-}
-
-footer strong {
-    color: #ff0000;
-}
-
-/* TOAST */
-
-.toast {
-    position: fixed;
-
-    left: 50%;
-    bottom: 25px;
-
-    transform: translate(-50%, 100px);
-
-    padding: 13px 20px;
-
-    background: #080000;
-
-    border: 1px solid #ff0000;
-
-    border-radius: 10px;
-
-    color: #ffffff;
-
-    font-size: 12px;
-    font-weight: bold;
-
-    opacity: 0;
-
-    z-index: 100;
-
-    transition: .3s;
-
-    box-shadow:
-        0 0 20px rgba(255, 0, 0, .5);
-
-    white-space: nowrap;
-}
-
-.toast.show {
-    transform: translate(-50%, 0);
-
-    opacity: 1;
+.whatsapp{background:#168b48}
+.instagram{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737)}
+.social:hover{transform:scale(1.02);filter:brightness(1.15)}
+footer{text-align:center;padding:30px 10px;color:#777;font-size:11px}
+footer strong{color:#ff3333}
+@media(max-width:380px){
+ .products{gap:9px}
+ .card-info{padding:10px}
+ .cover{height:125px}
+ .logo{font-size:23px}
 }
 </style>
 </head>
 
 <body>
+<div id="particles"></div>
 
-<!-- PARTÍCULAS -->
+<header>
+ <div class="logo">
+  <span>@FZK</span>
+  <span>XITER</span>
+  <span>OFICIAL</span>
+ </div>
+ <div class="subtitle">LOJA DIGITAL</div>
+</header>
 
-<div class="particle" style="left:5%;animation-duration:8s;"></div>
-<div class="particle" style="left:15%;animation-duration:11s;animation-delay:2s;"></div>
-<div class="particle" style="left:27%;animation-duration:9s;animation-delay:1s;"></div>
-<div class="particle" style="left:39%;animation-duration:13s;animation-delay:3s;"></div>
-<div class="particle" style="left:51%;animation-duration:10s;animation-delay:2s;"></div>
-<div class="particle" style="left:63%;animation-duration:12s;animation-delay:4s;"></div>
-<div class="particle" style="left:75%;animation-duration:9s;animation-delay:1s;"></div>
-<div class="particle" style="left:87%;animation-duration:14s;animation-delay:3s;"></div>
-<div class="particle" style="left:96%;animation-duration:10s;"></div>
+<main class="container" id="home">
+ <h2 class="section-title">NOSSOS PRODUTOS</h2>
+ <div class="products" id="products"></div>
+</main>
 
-<div class="container">
+<section id="details">
+ <button class="back" onclick="goHome()">← VOLTAR À LOJA</button>
+ <div class="detail-card">
+  <div class="cover detail-cover">
+   <div class="cover-icon">◆</div>
+   <h3 id="detailCoverName"></h3>
+  </div>
+  <div class="detail-content">
+   <h2 id="detailName"></h2>
+   <p class="detail-description" id="detailDescription"></p>
+   <h3 class="functions-title" id="functionsTitle">FUNÇÕES DO PRODUTO</h3>
+   <ul class="features" id="detailFeatures"></ul>
+   <div class="detail-price" id="detailPrice"></div>
+   <div class="access">♾ ACESSO PERMANENTE</div>
+   <h3 class="social-title">ESCOLHA ONDE DESEJA COMPRAR</h3>
+   <a class="social whatsapp" href="https://w.app/xdvaew" target="_blank" rel="noopener">
+    COMPRAR PELO WHATSAPP
+   </a>
+   <a class="social instagram" href="https://www.instagram.com/fzkxiter?dmpr=MXRxdTNyZXo4dndkag==" target="_blank" rel="noopener">
+    COMPRAR PELO INSTAGRAM
+   </a>
+  </div>
+ </div>
+</section>
 
-    <div class="logo">
-        <h1>FZK <span>XITER</span></h1>
-        <p>GERADOR DE KEY</p>
-    </div>
-
-    <div class="online">
-        <div class="online-dot"></div>
-        <span>ONLINE</span>
-    </div>
-
-    <div class="card">
-
-        <div id="generator">
-
-            <div class="title">
-                GERE SUA KEY
-            </div>
-
-            <button
-                type="button"
-                id="generateButton"
-                class="generate"
-            >
-                🔑 GERAR UMA KEY
-            </button>
-
-            <div id="socials">
-
-                <div class="social-title">
-                    GRUPO DO WHATSAPP
-                </div>
-
-                <div class="arrow-down">
-                    ↓
-                </div>
-
-                <a
-                    id="whatsappButton"
-                    class="social whatsapp"
-                    href="https://chat.whatsapp.com/JatBRSbsfjy82kF8MgS3Jl?s=cl&p=a&mlu=4&ilr=4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path d="M12 2C6.49 2 2 6.49 2 12c0 1.77.46 3.44 1.34 4.94L2 22l5.22-1.32A9.94 9.94 0 0 0 12 22c5.51 0 10-4.49 10-10S17.51 2 12 2Zm0 18.2c-1.55 0-3.07-.42-4.4-1.22l-.31-.18-3.1.79.8-3.02-.2-.32A8.18 8.18 0 1 1 12 20.2Zm4.48-6.13c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.62-1.17-1.4-1.31-1.64-.14-.24-.01-.37.1-.48.1-.1.24-.27.36-.41.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
-                    </svg>
-
-                    ENTRAR
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <div id="result">
-
-            <div class="success">
-
-                <div class="success-icon">
-                    ✓
-                </div>
-
-                <h2>
-                    KEY GERADA
-                </h2>
-
-                <p>
-                    SUA KEY FOI GERADA
-                </p>
-
-            </div>
-
-            <div class="key-area">
-
-                <span class="key-label">
-                    SUA KEY FOI GERADA:
-                </span>
-
-                <div id="generatedKey">
-                    FZK-XITER-1K
-                </div>
-
-            </div>
-
-            <button
-                type="button"
-                id="copyButton"
-                class="copy"
-            >
-                COPIAR KEY
-            </button>
-
-        </div>
-
-    </div>
-
-    <footer>
-
-        <p>
-            <strong>SITE OFICIAL DO FZK XITER</strong>
-        </p>
-
-    </footer>
-
-</div>
-
-<div id="toast" class="toast">
-    KEY COPIADA COM SUCESSO!
-</div>
+<footer>
+ <strong>@FZK XITER OFICIAL</strong>
+ <p style="margin-top:8px">♛ DESENVOLVIDO PELO CRIADOR FZK XITER</p>
+ <p style="margin-top:5px">© 2026 • TODOS OS DIREITOS RESERVADOS</p>
+</footer>
 
 <script>
+const produtos=[
+ {nome:"FAKE LAG",preco:15,
+ descricao:"Paralisa o inimigo durante três segundos, dando tempo para matá-lo.",
+ funcoes:["PARALISA O INIMIGO POR 3 SEGUNDOS"]},
+ {nome:"HOLOGRAMA COMPLETO",preco:10,
+ descricao:"Holograma completo para ver os inimigos através das paredes, junto com gelo transparente.",
+ funcoes:["HOLOGRAMA 3D","GELO TRANSPARENTE"]},
+ {nome:"PAINEL EXTERNAL",preco:20,
+ descricao:"Painel External Android com funções de visualizar inimigos através das paredes e atravessar paredes, junto com HS de 80% que auxilia sua mira.",
+ funcoes:["ESP HOLOGRAMA","ATRAVESSAR PAREDES","HS 80%","NORECOIL"]},
+ {nome:"PROXY WIRE",preco:30,
+ descricao:"Proxy Wire Android com funções de ESP e Aimbot cabeça.",
+ funcoes:["ESP LINHA","ESP BOX","AIMBOT CABEÇA"]}
+];
 
-const KEY = "FZK-XITER-1K";
+const products=document.getElementById("products");
 
-const generateButton =
-    document.getElementById("generateButton");
+produtos.forEach((p,index)=>{
+ const card=document.createElement("article");
+ card.className="card";
 
-const copyButton =
-    document.getElementById("copyButton");
+ const cover=document.createElement("div");
+ cover.className="cover";
 
-const generator =
-    document.getElementById("generator");
+ const icon=document.createElement("div");
+ icon.className="cover-icon";
+ icon.textContent="◆";
 
-const result =
-    document.getElementById("result");
+ const coverName=document.createElement("h3");
+ coverName.textContent=p.nome;
+ cover.append(icon,coverName);
 
-const generatedKey =
-    document.getElementById("generatedKey");
+ const info=document.createElement("div");
+ info.className="card-info";
 
-const toast =
-    document.getElementById("toast");
+ const name=document.createElement("h3");
+ name.textContent=p.nome;
 
-generateButton.addEventListener("click", function () {
+ const desc=document.createElement("p");
+ desc.className="description";
+ desc.textContent=p.descricao;
 
-    generatedKey.textContent = KEY;
+ const price=document.createElement("div");
+ price.className="price";
+ price.textContent="R$ "+p.preco.toFixed(2).replace(".",",");
 
-    generator.style.display = "none";
+ const button=document.createElement("button");
+ button.className="buy";
+ button.textContent="COMPRAR";
+ button.type="button";
+ button.onclick=()=>openProduct(index);
 
-    result.style.display = "block";
-
-    showToast("KEY GERADA COM SUCESSO!");
-
+ info.append(name,desc,price,button);
+ card.append(cover,info);
+ products.appendChild(card);
 });
 
-copyButton.addEventListener("click", function () {
+function openProduct(index){
+ const p=produtos[index];
 
-    const key = generatedKey.textContent;
+ document.getElementById("home").style.display="none";
+ document.getElementById("details").style.display="block";
 
-    if (
-        navigator.clipboard &&
-        window.isSecureContext
-    ) {
+ document.getElementById("detailName").textContent=p.nome;
+ document.getElementById("detailCoverName").textContent=p.nome;
+ document.getElementById("detailDescription").textContent=p.descricao;
+ document.getElementById("detailPrice").textContent=
+ "R$ "+p.preco.toFixed(2).replace(".",",");
 
-        navigator.clipboard.writeText(key)
+ document.getElementById("functionsTitle").textContent =
+ p.funcoes.length===1 ? "FUNÇÃO DO PRODUTO" : "FUNÇÕES DO PRODUTO";
 
-            .then(function () {
+ const features=document.getElementById("detailFeatures");
+ features.innerHTML="";
 
-                showToast(
-                    "KEY COPIADA COM SUCESSO!"
-                );
+ p.funcoes.forEach(funcao=>{
+  const li=document.createElement("li");
+  li.textContent="✓ "+funcao;
+  features.appendChild(li);
+ });
 
-            })
-
-            .catch(function () {
-
-                fallbackCopy(key);
-
-            });
-
-    } else {
-
-        fallbackCopy(key);
-
-    }
-
-});
-
-function fallbackCopy(text) {
-
-    const textarea =
-        document.createElement("textarea");
-
-    textarea.value = text;
-
-    textarea.style.position = "fixed";
-    textarea.style.left = "-9999px";
-
-    document.body.appendChild(textarea);
-
-    textarea.focus();
-    textarea.select();
-
-    try {
-
-        document.execCommand("copy");
-
-        showToast(
-            "KEY COPIADA COM SUCESSO!"
-        );
-
-    } catch (error) {
-
-        showToast(
-            "NÃO FOI POSSÍVEL COPIAR!"
-        );
-
-    }
-
-    document.body.removeChild(textarea);
-
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    setTimeout(function () {
-
-        toast.classList.remove("show");
-
-    }, 2200);
-
+function goHome(){
+ document.getElementById("details").style.display="none";
+ document.getElementById("home").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
+const particleArea=document.getElementById("particles");
+for(let i=0;i<65;i++){
+ const particle=document.createElement("span");
+ particle.style.left=Math.random()*100+"%";
+ particle.style.animationDelay=Math.random()*8+"s";
+ particle.style.animationDuration=(5+Math.random()*8)+"s";
+ particle.style.opacity=Math.random();
+ particleArea.appendChild(particle);
+}
 </script>
-
 </body>
-    </html>
+</html>
