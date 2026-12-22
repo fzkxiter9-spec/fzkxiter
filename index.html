@@ -1,201 +1,760 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06152d">
-<title>GERADOR DE SENSIBILIDADE - FZK XITER</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FZK XITER 1K - GERADOR DE KEY</title>
 
 <style>
 * {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Nunito Sans',Arial,sans-serif;
-    text-transform:uppercase;
-    color:#fff;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
-    background:#030b1b;
-    min-height:100vh;
-    padding:20px;
-    overflow-x:hidden;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #700000 0%, #280000 30%, #090000 65%, #000000 100%);
+    color: #fff;
+    overflow-x: hidden;
 }
 
-#particles {
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    z-index:-1;
-    pointer-events:none;
+/* FUNDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(255, 0, 0, .14) 50%,
+            transparent 65%
+        );
+
+    animation: brilhoFundo 6s linear infinite;
+    z-index: 0;
 }
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 0, 0, .10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 0, 0, .08),
+            transparent 25%
+        );
+
+    animation: pulsarFundo 5s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes brilhoFundo {
+    0% {
+        transform: translateX(-45%);
+    }
+
+    100% {
+        transform: translateX(45%);
+    }
+}
+
+@keyframes pulsarFundo {
+    from {
+        opacity: .5;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* PARTÍCULAS */
+
+.particle {
+    position: fixed;
+    bottom: -20px;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #ff0000;
+
+    box-shadow:
+        0 0 8px #ff0000,
+        0 0 18px #ff0000,
+        0 0 30px rgba(255, 0, 0, .7);
+
+    animation: subir linear infinite;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle:nth-child(3n) {
+    width: 2px;
+    height: 2px;
+    background: #ffffff;
+}
+
+.particle:nth-child(4n) {
+    width: 4px;
+    height: 4px;
+
+    box-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff0000;
+}
+
+@keyframes subir {
+    0% {
+        transform:
+            translateY(110vh)
+            translateX(0)
+            scale(.4);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(50vh)
+            translateX(25px)
+            scale(1);
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-15vh)
+            translateX(-25px)
+            scale(.3);
+
+        opacity: 0;
+    }
+}
+
+/* CONTAINER */
 
 .container {
-    max-width:450px;
-    margin:auto;
-    position:relative;
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 520px;
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    padding: 35px 18px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-header {
-    text-align:center;
-    padding:25px 5px;
+/* LOGO */
+
+.logo {
+    width: 100%;
+
+    text-align: center;
+
+    margin-bottom: 8px;
 }
 
-header h1 {
-    font-size:25px;
-    font-weight:900;
-    text-shadow:0 0 12px rgba(22,139,255,.5);
+.logo h1 {
+    font-size: 42px;
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+
+    text-shadow:
+        0 0 10px rgba(255, 0, 0, .8),
+        0 0 25px rgba(255, 0, 0, .5);
 }
 
-header h3 {
-    font-size:13px;
-    margin-top:10px;
-    letter-spacing:1.4px;
+.logo h1 span {
+    color: #ff0000;
 }
 
-.panel {
-    background:rgba(5,26,58,.94);
-    border:1px solid rgba(55,155,255,.7);
-    border-radius:16px;
-    padding:20px;
-    box-shadow:0 8px 30px rgba(0,100,220,.14);
+.logo p {
+    margin-top: 6px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    letter-spacing: 5px;
 }
 
-h2 {
-    font-size:17px;
-    font-weight:900;
-    margin-bottom:18px;
+/* ONLINE */
+
+.online {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin: 22px 0;
 }
 
-label {
-    display:block;
-    font-size:13px;
-    font-weight:800;
-    margin:15px 0 8px;
+.online-dot {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #00ff66;
+
+    box-shadow:
+        0 0 10px #00ff66,
+        0 0 22px rgba(0, 255, 100, .5);
+
+    animation: onlinePulse 1.2s infinite;
 }
 
-select {
-    width:100%;
-    padding:14px;
-    border:1px solid #287fd0;
-    background:#081d3b;
-    border-radius:10px;
-    font-size:14px;
-    font-weight:600;
-    outline:none;
+@keyframes onlinePulse {
+    50% {
+        opacity: .35;
+        transform: scale(.75);
+    }
 }
 
-select option {
-    background:#081d3b;
-    color:#fff;
+.online span {
+    color: #00ff66;
+
+    font-size: 14px;
+
+    font-weight: 800;
 }
 
-button {
-    display:block;
-    width:100%;
-    min-height:49px;
-    padding:14px;
-    border:1px solid #399bff;
-    border-radius:10px;
-    font-size:14px;
-    font-weight:800;
-    cursor:pointer;
-    background:linear-gradient(110deg,#0755c9,#087eff);
-    margin-top:15px;
-    box-shadow:0 5px 16px rgba(0,120,255,.2);
-    transition:transform .15s,filter .15s;
+/* CARD */
+
+.card {
+    width: 100%;
+
+    position: relative;
+
+    padding: 40px 25px 32px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 0, 0, .98),
+            rgba(2, 2, 2, .99)
+        );
+
+    border: 2px solid #ff0000;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 0, .75),
+        0 0 45px rgba(255, 0, 0, .25),
+        inset 0 0 35px rgba(255, 0, 0, .08);
+
+    backdrop-filter: blur(8px);
+
+    transform: translateZ(0);
 }
 
-button:active {
-    transform:scale(.98);
-    filter:brightness(.9);
+/* TÍTULO */
+
+.title {
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 34px;
+
+    font-weight: 900;
+
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(255, 0, 0, .6);
 }
 
-.result {
-    display:none;
+/* BOTÃO GERAR */
+
+.generate {
+    width: 100%;
+    height: 65px;
+
+    border: 2px solid #ff3333;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #700000,
+            #ff0000,
+            #700000
+        );
+
+    background-size: 200% 100%;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 0, .8),
+        inset 0 0 20px rgba(255, 255, 255, .08);
+
+    transition: .2s;
+
+    animation: botaoBrilho 3s linear infinite;
 }
 
-.result h2 {
-    text-align:center;
+@keyframes botaoBrilho {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
 }
 
-.result-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:11px;
+.generate:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 0, 1),
+        0 0 45px rgba(255, 0, 0, .35);
 }
 
-.item {
-    min-width:0;
-    background:rgba(16,105,205,.13);
-    border:1px solid rgba(48,137,225,.7);
-    border-radius:12px;
-    padding:15px 10px;
-    text-align:center;
+.generate:active {
+    transform: scale(.97);
 }
 
-.item.wide {
-    grid-column:1/-1;
+/* GRUPO WHATSAPP */
+
+#socials {
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
 }
 
-.item small {
-    display:block;
-    font-size:11px;
-    font-weight:800;
-    line-height:1.5;
+.social-title {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin: 28px 0 15px;
+
+    text-align: center;
 }
 
-.item h3 {
-    font-size:22px;
-    font-weight:900;
-    margin-top:7px;
-    overflow-wrap:anywhere;
+.social-title::before,
+.social-title::after {
+    content: "";
+
+    height: 1px;
+
+    flex: 1;
+
+    background: #ff0000;
+
+    box-shadow:
+        0 0 8px #ff0000;
 }
 
-.footer {
-    text-align:center;
-    font-size:11px;
-    font-weight:700;
-    margin-top:25px;
-    line-height:1.8;
+/* BOTÃO WHATSAPP */
+
+.social {
+    width: 100%;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 16px;
+
+    margin-bottom: 13px;
+
+    border-radius: 15px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    text-align: center;
+
+    line-height: 1.2;
+
+    transition: .2s;
+
+    opacity: 1;
+
+    visibility: visible;
 }
+
+.social svg {
+    width: 28px;
+    height: 28px;
+
+    fill: #ffffff;
+
+    flex-shrink: 0;
+
+    margin-right: 12px;
+
+    display: block;
+}
+
+.social:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 0, .75),
+        inset 0 0 18px rgba(255, 255, 255, .08);
+}
+
+.social:active {
+    transform: scale(.97);
+}
+
+.whatsapp {
+    display: flex !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            #700000,
+            #ff0000
+        ) !important;
+
+    border: 2px solid #ff3333 !important;
+
+    box-shadow:
+        0 0 18px rgba(255, 0, 0, .55),
+        inset 0 0 15px rgba(255, 255, 255, .08);
+
+    color: #ffffff !important;
+}
+
+/* RESULTADO */
+
+#result {
+    width: 100%;
+
+    display: none;
+
+    text-align: center;
+
+    animation: aparecer .4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #00ff66;
+
+    color: #00ff66;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 100, .5);
+}
+
+.success h2 {
+    color: #ffffff;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+}
+
+.success p {
+    color: #ffffff;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+/* KEY */
+
+.key-area {
+    width: 100%;
+
+    padding: 23px 15px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(15, 0, 0, .90);
+
+    border: 2px solid #cc0000;
+
+    box-shadow:
+        inset 0 0 25px rgba(255, 0, 0, .08),
+        0 0 15px rgba(255, 0, 0, .2);
+
+    margin-bottom: 17px;
+}
+
+.key-label {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+#generatedKey {
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 900;
+
+    word-break: break-word;
+
+    text-shadow:
+        0 0 10px rgba(255, 0, 0, .7);
+}
+
+/* COPIAR */
+
+.copy {
+    width: 100%;
+    height: 58px;
+
+    border: 2px solid #ff3333;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #700000,
+            #ff0000
+        );
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 18px rgba(255, 0, 0, .5);
+
+    transition: .2s;
+}
+
+.copy:hover {
+    background: #cc0000;
+}
+
+.copy:active {
+    transform: scale(.97);
+}
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding-bottom: 10px;
+}
+
+footer p {
+    color: #ffffff;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+footer strong {
+    color: #ff0000;
+}
+
+/* TOAST */
 
 .toast {
-    position:fixed;
-    bottom:25px;
-    left:50%;
-    transform:translateX(-50%) translateY(100px);
-    width:calc(100% - 40px);
-    max-width:400px;
-    padding:14px;
-    background:#0755c9;
-    border:1px solid #49aaff;
-    border-radius:10px;
-    text-align:center;
-    font-size:13px;
-    font-weight:800;
-    z-index:10;
-    opacity:0;
-    transition:.3s ease;
-    pointer-events:none;
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translate(-50%, 100px);
+
+    padding: 13px 20px;
+
+    background: #080000;
+
+    border: 1px solid #ff0000;
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    opacity: 0;
+
+    z-index: 100;
+
+    transition: .3s;
+
+    box-shadow:
+        0 0 20px rgba(255, 0, 0, .5);
+
+    white-space: nowrap;
 }
 
 .toast.show {
-    opacity:1;
-    transform:translateX(-50%) translateY(0);
+    transform:
+        translate(-50%, 0);
+
+    opacity: 1;
 }
 
-@media(max-width:350px) {
-    .result-grid {
-        grid-template-columns:1fr;
+/* CELULAR */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 28px 14px 25px;
     }
-    .item.wide {
-        grid-column:auto;
+
+    .logo h1 {
+        font-size: 36px;
+    }
+
+    .logo p {
+        font-size: 11px;
+        letter-spacing: 4px;
+    }
+
+    .card {
+        padding: 32px 18px 26px;
+        border-radius: 24px;
+    }
+
+    .title {
+        font-size: 29px;
+    }
+
+    .generate {
+        height: 61px;
+        font-size: 15px;
+    }
+
+    .social {
+        height: 58px;
     }
 }
 </style>
@@ -203,553 +762,335 @@ button:active {
 
 <body>
 
-<canvas id="particles"></canvas>
+<!-- PARTÍCULAS -->
+
+<div class="particle" style="left:5%;animation-duration:8s;"></div>
+<div class="particle" style="left:15%;animation-duration:11s;animation-delay:2s;"></div>
+<div class="particle" style="left:27%;animation-duration:9s;animation-delay:1s;"></div>
+<div class="particle" style="left:39%;animation-duration:13s;animation-delay:3s;"></div>
+<div class="particle" style="left:51%;animation-duration:10s;animation-delay:2s;"></div>
+<div class="particle" style="left:63%;animation-duration:12s;animation-delay:4s;"></div>
+<div class="particle" style="left:75%;animation-duration:9s;animation-delay:1s;"></div>
+<div class="particle" style="left:87%;animation-duration:14s;animation-delay:3s;"></div>
+<div class="particle" style="left:96%;animation-duration:10s;"></div>
+
 
 <div class="container">
 
-<header>
-    <h1>GERADOR DE SENSIBILIDADE</h1>
-    <h3>EQUIPE FZK XITER OFICIAL</h3>
-</header>
+    <!-- LOGO -->
 
-<section class="panel" id="inicio">
+    <div class="logo">
 
-<h2>CONFIGURE SEU DISPOSITIVO</h2>
+        <h1>
+            FZK <span>XITER 1K</span>
+        </h1>
 
-<label>ESCOLHA A MARCA DO CELULAR</label>
-<select id="marca" onchange="carregarModelos()">
-<option value="">SELECIONE A MARCA</option>
-<option>Samsung</option>
-<option>Motorola</option>
-<option>Xiaomi</option>
-<option>Redmi</option>
-<option>POCO</option>
-<option>Apple iPhone</option>
-<option>Realme</option>
-<option>ASUS</option>
-<option>LG</option>
-<option>Infinix</option>
-<option>OPPO</option>
-</select>
+        <p>
+            GERADOR DE KEY
+        </p>
 
-<label>ESCOLHA O MODELO DO CELULAR</label>
-<select id="modelo">
-<option value="">PRIMEIRO ESCOLHA A MARCA</option>
-</select>
+    </div>
 
-<label>TIPO DE SENSIBILIDADE</label>
-<select id="tipo">
-<option value="baixa">SENSI BAIXA</option>
-<option value="media" selected>SENSI MÉDIA</option>
-<option value="alta">SENSI ALTA</option>
-</select>
 
-<button onclick="gerar()">GERAR CONFIGURAÇÕES + SENSIBILIDADE</button>
+    <!-- ONLINE -->
 
-</section>
+    <div class="online">
 
-<section class="panel result" id="resultado">
+        <div class="online-dot"></div>
 
-<h2>CONFIGURAÇÕES GERADAS</h2>
+        <span>
+            ONLINE
+        </span>
 
-<div class="result-grid">
+    </div>
 
-<div class="item wide">
-<small>DISPOSITIVO</small>
-<h3 id="nomeAparelho"></h3>
+
+    <!-- CARD -->
+
+    <div class="card">
+
+        <!-- GERADOR -->
+
+        <div id="generator">
+
+            <div class="title">
+                GERE SUA KEY
+            </div>
+
+
+            <button
+                type="button"
+                id="generateButton"
+                class="generate"
+            >
+                🔑 GERAR UMA KEY
+            </button>
+
+
+            <!-- GRUPO DO WHATSAPP -->
+
+            <div id="socials">
+
+                <div class="social-title">
+                    GRUPO DO WHATSAPP
+                </div>
+
+
+                <a
+                    id="whatsappButton"
+                    class="social whatsapp"
+                    href="https://chat.whatsapp.com/JatBRSbsfjy82kF8MgS3Jl?s=cl&p=a&mlu=4&ilr=4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <!-- ÍCONE WHATSAPP -->
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M12 2C6.49 2 2 6.49 2 12c0 1.77.46 3.44 1.34 4.94L2 22l5.22-1.32A9.94 9.94 0 0 0 12 22c5.51 0 10-4.49 10-10S17.51 2 12 2Zm0 18.2c-1.55 0-3.07-.42-4.4-1.22l-.31-.18-3.1.79.8-3.02-.2-.32A8.18 8.18 0 1 1 12 20.2Zm4.48-6.13c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.62-1.17-1.4-1.31-1.64-.14-.24-.01-.37.1-.48.1-.1.24-.27.36-.41.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+
+                    </svg>
+
+                    ENTRAR
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULTADO -->
+
+        <div id="result">
+
+            <div class="success">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <h2>
+                    KEY GERADA
+                </h2>
+
+                <p>
+                    SUA KEY FOI GERADA
+                </p>
+
+            </div>
+
+
+            <div class="key-area">
+
+                <span class="key-label">
+                    SUA KEY FOI GERADA:
+                </span>
+
+                <div id="generatedKey">
+                    FZK-XITER-1K
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="copyButton"
+                class="copy"
+            >
+                COPIAR KEY
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            CRIADO POR
+            <strong>FZK XITER</strong>
+        </p>
+
+    </footer>
+
 </div>
 
-<div class="item wide">
-<small>TIPO DE SENSIBILIDADE</small>
-<h3 id="tipoResultado"></h3>
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+    KEY COPIADA COM SUCESSO!
 </div>
 
-<div class="item">
-<small>DPI RECOMENDADA</small>
-<h3 id="dpi"></h3>
-</div>
-
-<div class="item">
-<small>BOTÃO DE ATIRAR</small>
-<h3 id="atirar"></h3>
-</div>
-
-<div class="item">
-<small>MIRA GERAL</small>
-<h3 id="geral"></h3>
-</div>
-
-<div class="item">
-<small>PONTO VERMELHO</small>
-<h3 id="vermelho"></h3>
-</div>
-
-<div class="item">
-<small>MIRA 2X</small>
-<h3 id="mira2"></h3>
-</div>
-
-<div class="item">
-<small>MIRA 4X</small>
-<h3 id="mira4"></h3>
-</div>
-
-<div class="item wide">
-<small>MIRA AWM</small>
-<h3 id="awm"></h3>
-</div>
-
-</div>
-
-<button onclick="gerarOutra()">GERAR OUTRA SENSI</button>
-<button onclick="copiar()">COPIAR TODAS AS CONFIGURAÇÕES</button>
-<button class="back" onclick="voltar()">VOLTAR</button>
-
-</section>
-
-<div class="footer">
-SITE DESENVOLVIDO POR FZK XITER<br>
-EQUIPE FZK XITER OFICIAL
-</div>
-
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script>
 
-// MODELOS DOS CELULARES
+/* =========================
+   KEY
+========================= */
 
-const modelos = {
+const KEY = "FZK-XITER-1K";
 
-"Samsung": [
-"Galaxy A01","Galaxy A01 Core","Galaxy A02","Galaxy A02s",
-"Galaxy A03","Galaxy A03 Core","Galaxy A03s","Galaxy A04",
-"Galaxy A04e","Galaxy A04s","Galaxy A05","Galaxy A05s",
-"Galaxy A06","Galaxy A07","Galaxy A10","Galaxy A10s",
-"Galaxy A11","Galaxy A12","Galaxy A13","Galaxy A14",
-"Galaxy A15","Galaxy A16","Galaxy A17","Galaxy A20",
-"Galaxy A20s","Galaxy A21s","Galaxy A22","Galaxy A23",
-"Galaxy A24","Galaxy A25","Galaxy A26","Galaxy A30",
-"Galaxy A30s","Galaxy A31","Galaxy A32","Galaxy A33",
-"Galaxy A34","Galaxy A35","Galaxy A36","Galaxy A40",
-"Galaxy A41","Galaxy A42","Galaxy A50","Galaxy A51",
-"Galaxy A52","Galaxy A52s","Galaxy A53","Galaxy A54",
-"Galaxy A55","Galaxy A56","Galaxy A70","Galaxy A71",
-"Galaxy A72","Galaxy A73","Galaxy A80","Galaxy A90",
-"Galaxy A90 5G","Galaxy M10","Galaxy M11","Galaxy M12",
-"Galaxy M13","Galaxy M14","Galaxy M15","Galaxy M20",
-"Galaxy M21","Galaxy M22","Galaxy M23","Galaxy M30",
-"Galaxy M30s","Galaxy M31","Galaxy M32","Galaxy M33",
-"Galaxy M34","Galaxy M35","Galaxy M51","Galaxy M52",
-"Galaxy M53","Galaxy M54","Galaxy M55","Galaxy M56",
-"Galaxy J1","Galaxy J2","Galaxy J3","Galaxy J4",
-"Galaxy J5","Galaxy J6","Galaxy J7","Galaxy J8",
-"Galaxy S8","Galaxy S9","Galaxy S10","Galaxy S10+",
-"Galaxy S20","Galaxy S20+","Galaxy S20 Ultra",
-"Galaxy S21","Galaxy S21+","Galaxy S21 Ultra",
-"Galaxy S22","Galaxy S22+","Galaxy S22 Ultra",
-"Galaxy S23","Galaxy S23+","Galaxy S23 Ultra",
-"Galaxy S24","Galaxy S24+","Galaxy S24 Ultra",
-"Galaxy S25","Galaxy S25+","Galaxy S25 Ultra",
-"Galaxy S26","Galaxy S26+","Galaxy S26 Ultra",
-"Galaxy Note 8","Galaxy Note 9","Galaxy Note 10",
-"Galaxy Note 10+","Galaxy Note 20","Galaxy Note 20 Ultra",
-"Galaxy Z Flip","Galaxy Z Flip 3","Galaxy Z Flip 4",
-"Galaxy Z Flip 5","Galaxy Z Flip 6","Galaxy Z Flip 7",
-"Galaxy Z Fold 2","Galaxy Z Fold 3","Galaxy Z Fold 4",
-"Galaxy Z Fold 5","Galaxy Z Fold 6","Galaxy Z Fold 7"
-],
 
-"Motorola": [
-"Moto E4","Moto E5","Moto E5 Plus","Moto E6",
-"Moto E6 Play","Moto E6 Plus","Moto E7","Moto E7 Plus",
-"Moto E7 Power","Moto E13","Moto E14","Moto E20",
-"Moto E22","Moto E22i","Moto E32","Moto E32s",
-"Moto E40","Moto E PRO",
-"Moto G4","Moto G4 Plus","Moto G5","Moto G5 Plus",
-"Moto G5S","Moto G5S Plus","Moto G6","Moto G6 Play",
-"Moto G6 Plus","Moto G7","Moto G7 Play","Moto G7 Power",
-"Moto G7 Plus","Moto G8","Moto G8 Play","Moto G8 Power",
-"Moto G8 Plus","Moto G9 Play","Moto G9 Plus",
-"Moto G9 Power","Moto G10","Moto G20","Moto G22",
-"Moto G23","Moto G24","Moto G24 Power","Moto G30",
-"Moto G31","Moto G32","Moto G34","Moto G35",
-"Moto G40 Fusion","Moto G41","Moto G42","Moto G50",
-"Moto G51","Moto G52","Moto G53","Moto G54",
-"Moto G55","Moto G60","Moto G62","Moto G64",
-"Moto G71","Moto G72","Moto G73","Moto G75",
-"Moto G82","Moto G84","Moto G85","Moto G86",
-"Moto G100","Moto G200","Moto G Stylus",
-"Moto G Stylus 5G","Moto G Power",
-"Motorola Edge","Edge 20","Edge 20 Lite","Edge 20 Pro",
-"Edge 30","Edge 30 Neo","Edge 30 Fusion","Edge 30 Ultra",
-"Edge 40","Edge 40 Neo","Edge 40 Pro",
-"Edge 50","Edge 50 Fusion","Edge 50 Neo",
-"Edge 50 Pro","Edge 50 Ultra","Edge 60",
-"Edge 60 Fusion","Edge 60 Pro",
-"Razr 40","Razr 40 Ultra","Razr 50","Razr 50 Ultra",
-"Razr 60","Razr 60 Ultra"
-],
+/* =========================
+   ELEMENTOS
+========================= */
 
-"Xiaomi": [
-"Mi 8","Mi 8 Lite","Mi 9","Mi 9 Lite","Mi 9T",
-"Mi 9T Pro","Mi 10","Mi 10 Lite","Mi 10T",
-"Mi 10T Pro","Mi 11","Mi 11 Lite","Mi 11 Ultra",
-"Mi 11T","Mi 11T Pro","Xiaomi 12","Xiaomi 12 Lite",
-"Xiaomi 12 Pro","Xiaomi 12T","Xiaomi 12T Pro",
-"Xiaomi 13","Xiaomi 13 Lite","Xiaomi 13 Pro",
-"Xiaomi 13 Ultra","Xiaomi 13T","Xiaomi 13T Pro",
-"Xiaomi 14","Xiaomi 14 Pro","Xiaomi 14 Ultra",
-"Xiaomi 14T","Xiaomi 14T Pro","Xiaomi 15",
-"Xiaomi 15 Pro","Xiaomi 15 Ultra",
-"Xiaomi 15T","Xiaomi 15T Pro",
-"Xiaomi 17","Xiaomi 17 Pro","Xiaomi 17 Ultra"
-],
+const generateButton =
+    document.getElementById("generateButton");
 
-"Redmi": [
-"Redmi 4A","Redmi 5A","Redmi 6A","Redmi 7A",
-"Redmi 8A","Redmi 8","Redmi 9A","Redmi 9C",
-"Redmi 9","Redmi 10A","Redmi 10C","Redmi 10",
-"Redmi 11 Prime","Redmi 12C","Redmi 12",
-"Redmi 13C","Redmi 13","Redmi 14C","Redmi 15",
-"Redmi A1","Redmi A2","Redmi A3","Redmi A3x",
-"Redmi A4","Redmi A5",
-"Redmi Note 4","Redmi Note 5","Redmi Note 6 Pro",
-"Redmi Note 7","Redmi Note 8","Redmi Note 8 Pro",
-"Redmi Note 9","Redmi Note 9S","Redmi Note 9 Pro",
-"Redmi Note 10","Redmi Note 10S","Redmi Note 10 Pro",
-"Redmi Note 10 5G","Redmi Note 11","Redmi Note 11S",
-"Redmi Note 11 Pro","Redmi Note 11 Pro 5G",
-"Redmi Note 12","Redmi Note 12S","Redmi Note 12 Pro",
-"Redmi Note 12 Pro+","Redmi Note 12 5G",
-"Redmi Note 13","Redmi Note 13 5G",
-"Redmi Note 13 Pro","Redmi Note 13 Pro+",
-"Redmi Note 14","Redmi Note 14 5G",
-"Redmi Note 14 Pro","Redmi Note 14 Pro+",
-"Redmi Note 15","Redmi Note 15 Pro"
-],
+const copyButton =
+    document.getElementById("copyButton");
 
-"POCO": [
-"POCO C3","POCO C31","POCO C40","POCO C50",
-"POCO C51","POCO C55","POCO C61","POCO C65",
-"POCO C71","POCO C75","POCO C85",
-"POCO M2","POCO M2 Pro","POCO M3","POCO M4",
-"POCO M4 Pro","POCO M5","POCO M5s",
-"POCO M6","POCO M6 Pro","POCO M7",
-"POCO M7 Pro","POCO M8",
-"POCO X2","POCO X3","POCO X3 NFC","POCO X3 Pro",
-"POCO X4 Pro","POCO X4 GT","POCO X5",
-"POCO X5 Pro","POCO X6","POCO X6 Pro",
-"POCO X7","POCO X7 Pro",
-"POCO F1","POCO F2 Pro","POCO F3","POCO F4",
-"POCO F4 GT","POCO F5","POCO F5 Pro",
-"POCO F6","POCO F6 Pro","POCO F7",
-"POCO F7 Pro","POCO F7 Ultra",
-"POCO F8","POCO F8 Pro","POCO F8 Ultra"
-],
+const generator =
+    document.getElementById("generator");
 
-"Apple iPhone": [
-"iPhone 5","iPhone 5s","iPhone 5c",
-"iPhone 6","iPhone 6 Plus","iPhone 6s",
-"iPhone 6s Plus","iPhone SE","iPhone 7",
-"iPhone 7 Plus","iPhone 8","iPhone 8 Plus",
-"iPhone X","iPhone XR","iPhone XS","iPhone XS Max",
-"iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max",
-"iPhone SE 2020","iPhone 12","iPhone 12 Mini",
-"iPhone 12 Pro","iPhone 12 Pro Max",
-"iPhone 13","iPhone 13 Mini","iPhone 13 Pro",
-"iPhone 13 Pro Max","iPhone SE 2022",
-"iPhone 14","iPhone 14 Plus","iPhone 14 Pro",
-"iPhone 14 Pro Max","iPhone 15","iPhone 15 Plus",
-"iPhone 15 Pro","iPhone 15 Pro Max",
-"iPhone 16","iPhone 16 Plus","iPhone 16 Pro",
-"iPhone 16 Pro Max","iPhone 16e",
-"iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max",
-"iPhone 17 Air"
-],
+const result =
+    document.getElementById("result");
 
-"Realme": [
-"Realme C1","Realme C2","Realme C3","Realme C11",
-"Realme C12","Realme C15","Realme C17","Realme C20",
-"Realme C21","Realme C21Y","Realme C25",
-"Realme C25Y","Realme C30","Realme C30s",
-"Realme C31","Realme C33","Realme C35",
-"Realme C51","Realme C53","Realme C55",
-"Realme C61","Realme C63","Realme C65",
-"Realme C67","Realme C75","Realme C85",
-"Realme 5","Realme 5 Pro","Realme 6","Realme 6 Pro",
-"Realme 7","Realme 7 Pro","Realme 8","Realme 8 Pro",
-"Realme 9","Realme 9 Pro","Realme 9 Pro+",
-"Realme 10","Realme 10 Pro","Realme 10 Pro+",
-"Realme 11","Realme 11 Pro","Realme 11 Pro+",
-"Realme 12","Realme 12+","Realme 12 Pro",
-"Realme 12 Pro+","Realme 13","Realme 13+",
-"Realme 13 Pro","Realme 13 Pro+",
-"Realme 14","Realme 14 Pro","Realme 14 Pro+",
-"Realme 15","Realme 15 Pro",
-"Realme GT","Realme GT Neo 2","Realme GT Neo 3",
-"Realme GT Neo 5","Realme GT 5","Realme GT 6",
-"Realme GT 6T","Realme GT 7","Realme GT 7 Pro"
-],
+const generatedKey =
+    document.getElementById("generatedKey");
 
-"ASUS": [
-"Zenfone 2","Zenfone 3","Zenfone 4","Zenfone 5",
-"Zenfone 5Z","Zenfone 6","Zenfone 7",
-"Zenfone 7 Pro","Zenfone 8","Zenfone 8 Flip",
-"Zenfone 9","Zenfone 10","Zenfone 11 Ultra",
-"Zenfone 12 Ultra",
-"ROG Phone","ROG Phone 2","ROG Phone 3",
-"ROG Phone 5","ROG Phone 5s","ROG Phone 6",
-"ROG Phone 6D","ROG Phone 7","ROG Phone 8",
-"ROG Phone 8 Pro","ROG Phone 9","ROG Phone 9 Pro"
-],
+const toast =
+    document.getElementById("toast");
 
-"LG": [
-"LG K4","LG K8","LG K10","LG K11","LG K12",
-"LG K12+","LG K22","LG K40","LG K41s",
-"LG K42","LG K50","LG K50s","LG K51s",
-"LG K52","LG K61","LG K62","LG K62+",
-"LG K71","LG G2","LG G3","LG G4","LG G5",
-"LG G6","LG G7 ThinQ","LG G8 ThinQ",
-"LG G8X ThinQ","LG V10","LG V20","LG V30",
-"LG V40 ThinQ","LG V50 ThinQ","LG V60 ThinQ",
-"LG Velvet","LG Wing","LG Q6","LG Q7",
-"LG Q60","LG Stylo 4","LG Stylo 5","LG Stylo 6"
-],
 
-"Infinix": [
-"Infinix Smart 2","Infinix Smart 3","Infinix Smart 4",
-"Infinix Smart 5","Infinix Smart 6","Infinix Smart 7",
-"Infinix Smart 8","Infinix Smart 9","Infinix Smart 10",
-"Infinix Hot 7","Infinix Hot 8","Infinix Hot 9",
-"Infinix Hot 10","Infinix Hot 10 Play",
-"Infinix Hot 11","Infinix Hot 11S","Infinix Hot 12",
-"Infinix Hot 12 Play","Infinix Hot 20",
-"Infinix Hot 20i","Infinix Hot 20 Play",
-"Infinix Hot 30","Infinix Hot 30i",
-"Infinix Hot 40","Infinix Hot 40 Pro",
-"Infinix Hot 50","Infinix Hot 50 Pro",
-"Infinix Hot 50 Pro+","Infinix Hot 60",
-"Infinix Note 7","Infinix Note 8","Infinix Note 10",
-"Infinix Note 11","Infinix Note 12",
-"Infinix Note 12 Pro","Infinix Note 30",
-"Infinix Note 30 Pro","Infinix Note 40",
-"Infinix Note 40 Pro","Infinix Note 50",
-"Infinix Note 50 Pro","Infinix GT 10 Pro",
-"Infinix GT 20 Pro","Infinix GT 30 Pro",
-"Infinix Zero 5G","Infinix Zero 20",
-"Infinix Zero 30","Infinix Zero 40"
-],
+/* =========================
+   GERAR KEY
+========================= */
 
-"OPPO": [
-"OPPO A1k","OPPO A3s","OPPO A5s","OPPO A7",
-"OPPO A9","OPPO A12","OPPO A15","OPPO A16",
-"OPPO A16s","OPPO A17","OPPO A18","OPPO A31",
-"OPPO A32","OPPO A38","OPPO A52","OPPO A53",
-"OPPO A54","OPPO A55","OPPO A57","OPPO A58",
-"OPPO A59","OPPO A60","OPPO A72","OPPO A73",
-"OPPO A74","OPPO A76","OPPO A77","OPPO A78",
-"OPPO A79","OPPO A80","OPPO A92","OPPO A93",
-"OPPO A94","OPPO A95","OPPO A96","OPPO A98",
-"OPPO Reno 2","OPPO Reno 3","OPPO Reno 4",
-"OPPO Reno 5","OPPO Reno 6","OPPO Reno 7",
-"OPPO Reno 8","OPPO Reno 9","OPPO Reno 10",
-"OPPO Reno 11","OPPO Reno 12","OPPO Reno 13",
-"OPPO Reno 14","OPPO Reno 15",
-"OPPO Find X2","OPPO Find X3","OPPO Find X5",
-"OPPO Find X6","OPPO Find X7","OPPO Find X8",
-"OPPO Find X9","OPPO Find N2","OPPO Find N3",
-"OPPO Find N5"
-]
+generateButton.addEventListener(
+    "click",
+    function () {
 
-};
+        generatedKey.textContent = KEY;
 
-// MENSAGENS
+        generator.style.display = "none";
 
-let toastTimer;
+        result.style.display = "block";
 
-function mensagem(texto) {
-    const toast = document.getElementById("toast");
-    toast.textContent = texto;
+        showToast(
+            "KEY GERADA COM SUCESSO!"
+        );
+
+    }
+);
+
+
+/* =========================
+   COPIAR KEY
+========================= */
+
+copyButton.addEventListener(
+    "click",
+    function () {
+
+        const key =
+            generatedKey.textContent;
+
+        if (
+            navigator.clipboard &&
+            window.isSecureContext
+        ) {
+
+            navigator.clipboard.writeText(key)
+
+                .then(function () {
+
+                    showToast(
+                        "KEY COPIADA COM SUCESSO!"
+                    );
+
+                })
+
+                .catch(function () {
+
+                    fallbackCopy(key);
+
+                });
+
+        } else {
+
+            fallbackCopy(key);
+
+        }
+
+    }
+);
+
+
+/* =========================
+   FALLBACK
+========================= */
+
+function fallbackCopy(text) {
+
+    const textarea =
+        document.createElement("textarea");
+
+    textarea.value = text;
+
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+
+    try {
+
+        document.execCommand("copy");
+
+        showToast(
+            "KEY COPIADA COM SUCESSO!"
+        );
+
+    } catch (error) {
+
+        showToast(
+            "NÃO FOI POSSÍVEL COPIAR!"
+        );
+
+    }
+
+    document.body.removeChild(textarea);
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message) {
+
+    toast.textContent = message;
+
     toast.classList.add("show");
 
-    clearTimeout(toastTimer);
+    setTimeout(
+        function () {
 
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
-}
+            toast.classList.remove("show");
 
-// CARREGAR MODELOS
-
-function carregarModelos() {
-    const marca = document.getElementById("marca").value;
-    const campo = document.getElementById("modelo");
-
-    campo.innerHTML = '<option value="">SELECIONE O MODELO</option>';
-
-    if (modelos[marca]) {
-        modelos[marca].forEach(nome => {
-            const opcao = document.createElement("option");
-            opcao.value = nome;
-            opcao.textContent = nome;
-            campo.appendChild(opcao);
-        });
-    }
-
-    mensagem(marca ? "MARCA SELECIONADA: " + marca : "SELECIONE UMA MARCA");
-}
-
-// GERADOR DE SENSIBILIDADES ALEATÓRIAS
-
-let configuracao = "";
-let ultimaConfiguracao = "";
-let marcaSelecionada = "";
-let modeloSelecionado = "";
-let tipoSelecionado = "";
-
-function numeroAleatorio(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function gerar() {
-    const marca = document.getElementById("marca").value;
-    const modelo = document.getElementById("modelo").value;
-    const tipo = document.getElementById("tipo").value;
-
-    if (!marca || !modelo) {
-        mensagem("SELECIONE A MARCA E O MODELO!");
-        return;
-    }
-
-    marcaSelecionada = marca;
-    modeloSelecionado = modelo;
-    tipoSelecionado = tipo;
-
-    gerarNovaConfiguracao();
-
-    document.getElementById("inicio").style.display = "none";
-    document.getElementById("resultado").style.display = "block";
-
-    window.scrollTo({top:0,behavior:"smooth"});
-    mensagem("SENSIBILIDADE GERADA!");
-}
-
-// GERAR OUTRA SENSI SEM VOLTAR
-
-function gerarOutra() {
-    if (!modeloSelecionado) return;
-
-    gerarNovaConfiguracao();
-    mensagem("OUTRA SENSI GERADA COM SUCESSO!");
-
-    window.scrollTo({top:0,behavior:"smooth"});
-}
-
-// CRIAR NOVA CONFIGURAÇÃO
-
-function gerarNovaConfiguracao() {
-
-    const faixas = {
-        baixa: {
-            geral:[120,160],
-            vermelho:[110,155],
-            mira2:[100,145],
-            mira4:[90,135],
-            awm:[40,85],
-            atirar:[40,48],
-            dpi:[320,380]
         },
-        media: {
-            geral:[145,185],
-            vermelho:[135,180],
-            mira2:[125,170],
-            mira4:[115,160],
-            awm:[55,100],
-            atirar:[45,53],
-            dpi:[360,440]
-        },
-        alta: {
-            geral:[165,200],
-            vermelho:[155,195],
-            mira2:[145,190],
-            mira4:[135,180],
-            awm:[70,110],
-            atirar:[48,60],
-            dpi:[400,480]
-        }
-    };
+        2200
+    );
 
-    const nomeTipo = {
-        baixa:"SENSI BAIXA",
-        media:"SENSI MÉDIA",
-        alta:"SENSI ALTA"
-    };
-
-    const f = faixas[tipoSelecionado];
-
-    let dados;
-    let novaConfiguracao;
-
-    // EVITA REPETIR A COMBINAÇÃO ANTERIOR
-
-    do {
-        dados = {
-            nome:modeloSelecionado,
-            tipo:nomeTipo[tipoSelecionado],
-            dpi:numeroAleatorio(...f.dpi),
-            atirar:numeroAleatorio(...f.atirar),
-            geral:numeroAleatorio(...f.geral),
-            vermelho:numeroAleatorio(...f.vermelho),
-            mira2:numeroAleatorio(...f.mira2),
-            mira4:numeroAleatorio(...f.mira4),
-            awm:numeroAleatorio(...f.awm)
-        };
-
-        novaConfiguracao = [
-            dados.dpi,
-            dados.atirar,
-            dados.geral,
-            dados.vermelho,
-            dados.mira2,
-            dados.mira4,
-            dados.awm
-        ].join("-");
-
-    } while (novaConfiguracao === ultimaConfiguracao);
-
-    ultimaConfiguracao = novaConfiguracao;
-
-    document.getElementById("nomeAparelho").textContent = dados.nome;
-    document.getElementById("tipoResultado").textContent = dados.tipo;
-    document.getElementById("dpi").textContent = dados.dpi;
-    document.getElementById("atirar").textContent = dados.atirar + "%";
-    document.getElementById("geral").textContent = dados.geral;
-    document.getElementById("vermelho").textContent = dados.vermelho;
-    document.getElementById("mira2").textContent = dados.mira2;
-    document.getElementById("mira4").textContent = dados.mira4;
-    document.getElementById("awm").textContent = dados.awm;
-
-    configuracao =
-`DISPOSITIVO: ${dados.nome}
-TIPO: ${dados.tipo}
-DPI: ${dados.dpi}
-BOTÃO DE ATIRAR: ${dados.atirar}%
-MIRA GERAL: ${dados.geral}
-PONTO VERMELHO: ${dados.vermelho}
-MIRA 2X: ${dados.mira2}
-MIRA 4X: ${dados.mira4}
-MIRA AWM: ${dados.awm}
-
-GERADO POR FZK XITER`;
 }
 
-// COPIAR
+</script>
 
-function copiar() {
-    if (!configuracao) return;
-
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(configuracao)
-        .
+</body>
+</html>
